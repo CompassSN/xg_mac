@@ -30,18 +30,27 @@ if {[string equal [get_filesets -quiet sim_1] ""]} {
 # Define source file list
 
 set source_files {}
-lappend source_files {../xgmii_axis/axis_to_xgmii.v}
-lappend source_files {../xgmii_axis/axis_to_xgmii_preamble.sv}
-lappend source_files {../xgmii_axis/xgmii_to_axis.v}
-lappend source_files {../util/simple_fifo.v}
-lappend source_files {../crc/crc_mac.v}
+
 lappend source_files {align_frame.sv}
 lappend source_files {append_crc.sv}
 lappend source_files {prepend_preamble.sv}
 lappend source_files {remove_crc.sv}
+lappend source_files {xg_mac.sv}
 lappend source_files {xg_mac_tx.sv}
 lappend source_files {xg_mac_rx.sv}
-lappend source_files {xg_mac.sv}
+lappend source_files {../crc/crc_mac.v}
+lappend source_files {../util/simple_fifo.v}
+lappend source_files {../xgmii_axis/axis_to_xgmii.v}
+lappend source_files {../xgmii_axis/axis_to_xgmii_preamble.sv}
+lappend source_files {../xgmii_axis/xgmii_to_axis.v}
+
+# TEST
+set remote_files {}
+lappend remote_files {../crc/crc_mac.v}
+lappend remotefiles {../util/simple_fifo.v}
+lappend remotefiles {../xgmii_axis/axis_to_xgmii.v}
+lappend remotefiles {../xgmii_axis/axis_to_xgmii_preamble.sv}
+lappend remotefiles {../xgmii_axis/xgmii_to_axis.v}
 
 set constraint_files {}
 
@@ -55,7 +64,7 @@ foreach source_file $source_files {
 # }
 
 # Package IP.
-ipx::package_project -root_dir . -vendor $vendor_name -library $library_name -taxonomy $taxonomy -force
+ipx::package_project -root_dir . -import_files $remote_files -vendor $vendor_name -library $library_name -taxonomy $taxonomy -force
 set ipcore [ipx::current_core]
 
 ## Helper interface generator functions
