@@ -4,13 +4,14 @@ MODULES :=  align_frame.sv \
 			append_crc.sv \
 			prepend_preamble.sv \
 			remove_crc.sv \
+			xg_mac.sv \
 			xg_mac_rx.sv \
 			xg_mac_tx.sv \
-			xg_mac.sv \
-			../xgmii_axis/axis_to_xgmii.v \
-			../xgmii_axis/xgmii_to_axis.v \
+			../crc/crc_mac.v \
 			../util/simple_fifo.v \
-			../crc/crc_mac.v 
+			../xgmii_axis/axis_to_xgmii.v \
+			../xgmii_axis/axis_to_xgmii_preamble.sv \
+			../xgmii_axis/xgmii_to_axis.v
 
 all: ip
 
