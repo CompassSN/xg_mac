@@ -82,7 +82,7 @@ always @(posedge clock) begin
         OUT_TERMINATOR_EOF: begin
             xgmii_d <= {{7 {XGMII_IDLE}}, XGMII_EOF};
             xgmii_c <= 8'b1111_1111;
-            state <= IDLE;
+            state <= OUT_IPG;
         end
         OUT_TERMINATOR_ERR: begin
             xgmii_d <= {{7 {XGMII_IDLE}}, XGMII_ERR};
